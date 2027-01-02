@@ -3,6 +3,22 @@
 **Entry:** `ple-plan-verify-deterministic` · **Model:** `google-cloud/claude-opus-5-5`
 **Commit:** *(fill with `git rev-parse HEAD` before submission)*
 
+## 0. Verified on this host (2026-01-02)
+
+- `python3 verify.py` → **passed: true**, all four negative controls PASS
+  (A empty-message rejected, B missing-deliverable rejected, C zero-byte rejected,
+  D clean-accepted). Run from a fresh clone of
+  [sudo-ai-git/ple-submission](https://github.com/sudo-ai-git/ple-submission).
+- `python3 -m py_compile` on all modules passes; `kit validate` passes (per prior runs).
+- Repo is published on GitHub (this item's earlier "no push credentials" note is
+  superseded — the repo is live).
+
+**Not done, and required for a real submission:** the 29-task dev-set run needs the
+official PLE evaluator container + a `google-cloud` model proxy (`MODEL_PROXY_URL` /
+`MODEL_PROXY_KEY`, Vertex AI) that are **not present** in this environment. No dev
+artifacts exist; `artifacts/` is intentionally absent rather than fabricated. The gate
+is verified in isolation; the end-to-end dev measurement is the genuine remaining blocker.
+
 ## 1. Insight and failure analysis (25 pts)
 
 **Claim.** On long-horizon engineering tasks, the dominant failure is not
@@ -132,7 +148,8 @@ correctly; the repo contains no key-like strings.
    the same credentials.
 3. Run a second model for the cross-model criterion.
 4. Generate Figures 2 and 3 from real results; fill the commit SHA.
-5. Push the repo to GitHub (this harness has no push credentials configured).
+5. ~~Push the repo to GitHub~~ — DONE: the repo is published at
+   `sudo-ai-git/ple-submission` (this note corrected; the earlier list predated the push).
 
 Submitting this writeup without those steps would be a self-consistent
 document describing an unrun harness — exactly the in-sample success that
